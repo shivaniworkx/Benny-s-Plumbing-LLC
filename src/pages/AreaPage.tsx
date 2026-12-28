@@ -29,21 +29,21 @@ export default function AreaPage({ areaSlug }: { areaSlug: string }) {
     <>
       <Seo
         title={`Plumber in ${cityLine} | ${SITE.name}`}
-        description={`${SITE.name} provides professional plumbing services in ${cityLine} and ${area.county}. Call ${SITE.phoneDisplay} to speak with our plumbing team.`}
-        path={`/${area.slug}`}
+        description={`${area.intro} Call ${SITE.phoneDisplay} for plumbing service in ${cityLine} and ${area.county}.`}
+        path={`/plumber-${area.slug}`}
       />
       <JsonLd
         type="location"
         crumbs={[
           { name: 'Service Areas', path: '/service-areas' },
-          { name: `Plumber in ${cityLine}`, path: `/${area.slug}` },
+          { name: `Plumber in ${cityLine}`, path: `/plumber-${area.slug}` },
         ]}
       />
 
       <PageHero
-        eyebrow={`Serving ${cityLine}`}
-        title={`Plumbing Services in ${cityLine}`}
-        description={`${SITE.name} provides professional residential and commercial plumbing services in ${cityLine}. Call ${SITE.phoneDisplay} to discuss your plumbing needs.`}
+        eyebrow={`Serving ${cityLine} · ${area.county}`}
+        title={`Plumber in ${cityLine}`}
+        description={area.intro}
         image="https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=1600"
         imageAlt={`Plumber working on residential plumbing in ${area.name}, Arizona`}
         crumbs={[
@@ -140,7 +140,7 @@ export default function AreaPage({ areaSlug }: { areaSlug: string }) {
           <LinkCardGrid
             title={`We Also Serve These Communities`}
             links={otherAreas.map((a) => ({
-              to: `/${a.slug}`,
+              to: `/plumber-${a.slug}`,
               label: `Plumber in ${a.name}, AZ`,
               desc: a.slug === 'glendale-az' ? 'Our home base city' : a.county,
             }))}

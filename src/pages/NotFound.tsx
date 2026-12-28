@@ -54,7 +54,7 @@ export default function NotFound() {
                 {areas.slice(0, 5).map((a) => (
                   <li key={a.slug}>
                     <Link
-                      to={`/${a.slug}`}
+                      to={`/plumber-${a.slug}`}
                       className="group inline-flex items-center gap-2 font-semibold text-problue-600 hover:text-problue-700"
                     >
                       Plumber in {a.name}, AZ

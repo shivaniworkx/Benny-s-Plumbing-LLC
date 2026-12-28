@@ -143,7 +143,7 @@ export default function Header() {
             <Link to="/services" className="rounded-lg px-3 py-2.5 font-semibold text-problue-600">All Plumbing Services</Link>
             <p className="px-3 pb-1 pt-4 text-xs font-bold uppercase tracking-wider text-charcoal-500">Service Areas</p>
             {areas.map((a) => (
-              <Link key={a.slug} to={`/${a.slug}`} className="rounded-lg px-3 py-2.5 font-medium text-charcoal-700">{a.name}, AZ</Link>
+              <Link key={a.slug} to={`/plumber-${a.slug}`} className="rounded-lg px-3 py-2.5 font-medium text-charcoal-700">{a.name}, AZ</Link>
             ))}
             <Link to="/service-areas" className="rounded-lg px-3 py-2.5 font-semibold text-problue-600">All Service Areas</Link>
             <Link to="/contact" className="rounded-lg px-3 py-3 font-semibold text-charcoal-700">Contact</Link>

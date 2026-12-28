@@ -49,7 +49,7 @@ export default function ServiceAreas() {
                 </div>
                 <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-charcoal-600">{a.intro}</p>
                 <Link
-                  to={`/${a.slug}`}
+                  to={`/plumber-${a.slug}`}
                   className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-problue-600 hover:text-problue-700"
                 >
                   Plumbing Services in {a.name}, AZ

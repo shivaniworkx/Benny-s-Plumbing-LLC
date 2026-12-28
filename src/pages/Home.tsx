@@ -168,6 +168,65 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Google Reviews */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-7.5xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={`${SITE.rating.value} Google Rating · ${SITE.rating.count} Reviews`}
+            title="What Our Customers Say"
+            description="Verified 5.0-star Google reviews from homeowners we've helped."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <article className="flex flex-col justify-between rounded-2xl border border-navy-100 bg-white p-8 shadow-card">
+              <div>
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-navy-900">Jonny Cashuer</h3>
+                    <p className="text-sm text-charcoal-500">1 review · 4 years ago</p>
+                  </div>
+                  <div className="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <p className="mt-4 leading-relaxed text-charcoal-700">
+                  “Thank you for coming out so quick! Recommend these guys to everyone”
+                </p>
+              </div>
+              <div className="mt-6 space-y-1.5 border-t border-navy-100 pt-4 text-xs text-charcoal-500">
+                <p><span className="font-semibold text-navy-900">Services:</span> Sewer repair</p>
+                <p><span className="font-semibold text-navy-900">Positive:</span> Responsiveness, Punctuality, Quality, Professionalism</p>
+              </div>
+            </article>
+
+            <article className="flex flex-col justify-between rounded-2xl border border-navy-100 bg-white p-8 shadow-card">
+              <div>
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-navy-900">Mariana Flores</h3>
+                    <p className="text-sm text-charcoal-500">4 years ago</p>
+                  </div>
+                  <div className="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-4 rounded-xl bg-navy-50 p-4 text-sm text-charcoal-700">
+                  <p className="font-semibold text-navy-900">Response from the owner · 4 years ago</p>
+                  <p className="mt-1">“Im glad we can help! thank you for choosing benny's plumbing!”</p>
+                </div>
+              </div>
+              <div className="mt-6 space-y-1.5 border-t border-navy-100 pt-4 text-xs text-charcoal-500">
+                <p><span className="font-semibold text-navy-900">Services:</span> Faucet installation, Faucet repair, Water heater repair</p>
+                <p><span className="font-semibold text-navy-900">Positive:</span> Responsiveness, Quality, Professionalism, Value</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* Service areas */}
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-7.5xl px-4 sm:px-6 lg:px-8">
@@ -183,7 +242,7 @@ export default function Home() {
                 {areas.map((a) => (
                   <Link
                     key={a.slug}
-                    to={`/${a.slug}`}
+                    to={`/plumber-${a.slug}`}
                     className="rounded-full border border-navy-200 bg-white px-4 py-2 text-sm font-semibold text-navy-900 shadow-card transition-all duration-200 hover:border-aqua-400 hover:text-problue-600"
                   >
                     {a.name}, AZ
@@ -240,6 +299,82 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Common Plumbing Problems */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-7.5xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Local Expertise"
+            title={`Common Plumbing Problems in ${SITE.baseCity} & the ${SITE.region}`}
+            description="Arizona homes face unique plumbing challenges — from hard desert water to extreme summer heat. Here is what we help homeowners fix every day."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: 'Hard Water & Scale Buildup',
+                desc: 'Maricopa County water is notoriously hard. Mineral scale clogs faucet aerators, wears out water heater elements, and reduces water pressure over time.',
+              },
+              {
+                title: 'Slab Leaks & Hidden Pipe Leaks',
+                desc: 'Unexplained spikes in your water bill, warm spots on tile floors, or the sound of running water when fixtures are off often point to a leak beneath the slab.',
+              },
+              {
+                title: 'Water Heater Failures',
+                desc: 'High incoming water temperatures and sediment buildup push water heaters harder in the Valley. We repair and install both tank and tankless systems.',
+              },
+              {
+                title: 'Slow or Recurring Drain Clogs',
+                desc: 'Kitchen grease, hair, and soap buildup can turn a slow drain into a full backup. We clear the line thoroughly instead of offering a temporary fix.',
+              },
+              {
+                title: 'Sewer Line & Root Intrusion',
+                desc: 'Older neighborhoods around Glendale and West Phoenix often have aging sewer lines vulnerable to tree roots and ground shifting.',
+              },
+              {
+                title: 'Running Toilets & Fixture Leaks',
+                desc: 'A constantly running toilet or dripping faucet wastes hundreds of gallons a month. We repair or replace valves, seals, disposals, and fixtures cleanly.',
+              },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-navy-100 bg-white p-7 shadow-card">
+                <h3 className="font-display text-lg font-bold text-navy-900">{item.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-charcoal-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Residential & Commercial */}
+      <section className="bg-navy-900 py-16 text-white md:py-20">
+        <div className="mx-auto max-w-7.5xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-widest text-aqua-400">
+                Residential & Commercial Plumbing
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-white md:text-4xl">
+                Built for Homeowners & Local Businesses
+              </h2>
+              <p className="mt-4 leading-relaxed text-navy-100">
+                Whether you need a quick faucet repair in a family home, a water heater replacement before guests arrive, or reliable plumbing maintenance for a local storefront, {SITE.name} brings the same straightforward approach to every job.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                { title: 'Upfront Communication', desc: 'We explain the issue and your options clearly before any work begins.' },
+                { title: 'Clean Job Sites', desc: 'We respect your home, protect work areas, and clean up when we finish.' },
+                { title: 'Code-Compliant Work', desc: 'Repairs and installations are completed to Arizona plumbing standards.' },
+                { title: 'Direct Phone Access', desc: `Call ${SITE.phoneDisplay} to speak directly with our local team.` },
+              ].map((b) => (
+                <div key={b.title} className="rounded-2xl border border-navy-700 bg-navy-800/70 p-6">
+                  <h3 className="font-display text-base font-bold text-white">{b.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-navy-200">{b.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

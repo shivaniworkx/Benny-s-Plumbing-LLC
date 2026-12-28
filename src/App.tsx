@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route, useParams, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useParams, useLocation, Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import Header, { StickyCallBar } from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -26,8 +26,11 @@ function ScrollToTop() {
 function SlugPage() {
   const { slug } = useParams();
 
-  const area = areas.find((a) => a.slug === slug);
+  const area = areas.find((a) => `plumber-${a.slug}` === slug);
   if (area) return <AreaPage areaSlug={area.slug} />;
+
+  const legacyArea = areas.find((a) => a.slug === slug);
+  if (legacyArea) return <Navigate to={`/plumber-${legacyArea.slug}`} replace />;
 
   const combo = services
     .flatMap((s) => areas.map((a) => ({ s, a })))
@@ -63,8 +66,8 @@ function AppShell() {
 
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <AppShell />
-    </HashRouter>
+    </BrowserRouter>
   );
 }

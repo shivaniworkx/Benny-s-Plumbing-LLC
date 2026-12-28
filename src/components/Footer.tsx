@@ -44,7 +44,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-2.5 text-[15px]">
               {areas.map((a) => (
                 <li key={a.slug}>
-                  <Link to={`/${a.slug}`} className="text-navy-200 transition-colors hover:text-aqua-300">
+                  <Link to={`/plumber-${a.slug}`} className="text-navy-200 transition-colors hover:text-aqua-300">
                     Plumber in {a.name}, AZ
                   </Link>
                 </li>

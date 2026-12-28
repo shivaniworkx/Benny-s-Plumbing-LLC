@@ -133,6 +133,18 @@ export default function Contact() {
             </div>
           </div>
 
+          <div className="mt-14 overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d851774.7718661943!2d-112.30756299999999!3d33.494997049999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d17b0dd0f917527%3A0xb45545d736616846!2sBenny's%20Plumbing%20LLC!5e0!3m2!1sen!2sin!4v1798471164260!5m2!1sen!2sin"
+              className="h-[380px] w-full md:h-[450px]"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              title="Benny's Plumbing LLC Google Map"
+            />
+          </div>
+
           <div className="mt-14 rounded-2xl border border-navy-100 bg-navy-50 p-8">
             <h2 className="font-display text-xl font-bold text-navy-900">Services Available by Phone</h2>
             <div className="mt-5 flex flex-wrap gap-2.5">
