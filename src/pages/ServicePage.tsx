@@ -29,6 +29,7 @@ export default function ServicePage({ serviceSlug, areaSlug }: { serviceSlug: st
 
   const faqs = [
     ...service.faqs,
+    area.faq,
     {
       q: `Do you serve ${area.name}, AZ?`,
       a: `Yes. ${area.name}, AZ is part of our service area — ${area.slug === 'glendale-az' ? `it's our home base` : `we serve it regularly from our ${SITE.baseCity} base`}. Call ${SITE.phoneDisplay} to discuss your needs.`,
@@ -87,6 +88,19 @@ export default function ServicePage({ serviceSlug, areaSlug }: { serviceSlug: st
                   <li key={p} className="flex items-start gap-3 rounded-xl border border-navy-100 bg-white px-5 py-4 shadow-card">
                     <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-aqua-600" />
                     <span className="leading-relaxed text-charcoal-700">{p}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h2 className="mt-12 font-display text-2xl font-extrabold text-navy-900">
+                Why {service.name} Matters in {cityLine}
+              </h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-charcoal-700">{area.intro}</p>
+              <ul className="mt-5 space-y-2.5">
+                {area.context.map((ctx) => (
+                  <li key={ctx} className="flex items-start gap-3 rounded-xl border border-navy-100 bg-navy-50/60 px-5 py-3.5">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-problue-600" />
+                    <span className="leading-relaxed text-charcoal-700">{ctx}</span>
                   </li>
                 ))}
               </ul>

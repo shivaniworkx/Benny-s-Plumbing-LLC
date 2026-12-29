@@ -8,7 +8,7 @@ import { Phone, ArrowRight } from 'lucide-react';
 export default function NotFound() {
   return (
     <>
-      <Seo title={`Page Not Found | ${SITE.name}`} description="The page you were looking for could not be found." path="/404" />
+      <Seo title={`Page Not Found | ${SITE.name}`} description="The page you were looking for could not be found." path="/404" noindex />
       <section className="bg-navy-900 py-24 text-center">
         <div className="mx-auto max-w-2xl px-4 sm:px-6">
           <p className="font-display text-7xl font-extrabold text-aqua-400">404</p>

@@ -1,4 +1,5 @@
 import { SITE } from '@/data/site';
+import { areas } from '@/data/areas';
 
 interface Crumb {
   name: string;
@@ -29,7 +30,7 @@ export function localBusinessJsonLd() {
     telephone: '+16237450912',
     description: `Professional residential and commercial plumbing services in ${SITE.baseCity}, AZ and the ${SITE.region}.`,
     address,
-    areaServed: SITE.baseCity + ', AZ',
+    areaServed: areas.map((a) => ({ '@type': 'City', name: `${a.name}, AZ` })),
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: SITE.rating.value,

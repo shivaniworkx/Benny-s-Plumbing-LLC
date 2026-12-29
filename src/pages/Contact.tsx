@@ -149,13 +149,13 @@ export default function Contact() {
             <h2 className="font-display text-xl font-bold text-navy-900">Services Available by Phone</h2>
             <div className="mt-5 flex flex-wrap gap-2.5">
               {services.map((s) => (
-                <a
+                <Link
                   key={s.slug}
-                  href={`/${s.slug}-${SITE.baseCity.toLowerCase()}-az`}
+                  to={`/${s.slug}-${SITE.baseCity.toLowerCase()}-az`}
                   className="rounded-full border border-navy-200 bg-white px-4 py-2 text-sm font-semibold text-navy-900 shadow-card transition-colors hover:border-aqua-400 hover:text-problue-600"
                 >
                   {s.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>

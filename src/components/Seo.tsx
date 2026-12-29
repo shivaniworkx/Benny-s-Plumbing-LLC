@@ -5,6 +5,7 @@ interface SeoProps {
   title: string;
   description: string;
   path: string;
+  noindex?: boolean;
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -17,14 +18,17 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   el.setAttribute('content', content);
 }
 
-export default function Seo({ title, description, path }: SeoProps) {
+export default function Seo({ title, description, path, noindex = false }: SeoProps) {
   useEffect(() => {
     const url = `${SITE.siteUrl}${path}`;
     document.title = title;
     upsertMeta('name', 'description', description);
+    upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', url);
+    upsertMeta('name', 'twitter:title', title);
+    upsertMeta('name', 'twitter:description', description);
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -33,7 +37,7 @@ export default function Seo({ title, description, path }: SeoProps) {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', url);
-  }, [title, description, path]);
+  }, [title, description, path, noindex]);
 
   return null;
 }
