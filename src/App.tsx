@@ -11,6 +11,8 @@ import AreaPage from '@/pages/AreaPage';
 import Contact from '@/pages/Contact';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import TermsAndConditions from '@/pages/TermsAndConditions';
+import Guides from '@/pages/Guides';
+import GuideDetail from '@/pages/GuideDetail';
 import NotFound from '@/pages/NotFound';
 import { services } from '@/data/services';
 import { areas } from '@/data/areas';
@@ -54,6 +56,8 @@ function AppShell() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+          <Route path="/guides" element={<Guides />} />
+          <Route path="/guides/:slug" element={<GuideDetail />} />
           <Route path="/:slug" element={<SlugPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

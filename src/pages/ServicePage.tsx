@@ -7,6 +7,19 @@ import { services, serviceBySlug } from '@/data/services';
 import { areas } from '@/data/areas';
 import { Phone, AlertTriangle, ListChecks, ArrowRight, CheckCircle2 } from 'lucide-react';
 
+const serviceKeywords: Record<string, string> = {
+  'drain-cleaning': 'clogged drain repair, drain snaking, kitchen and bathroom drain clearing, and recurring drain maintenance',
+  'sewer-line-repair': 'sewer pipe repair, sewer line cleaning, root intrusion clearing, and sewer line replacement',
+  'water-heater-repair': 'gas and electric water heater repair, hot water troubleshooting, and leaking tank diagnostics',
+  'water-heater-installation': 'tankless water heater installation, traditional tank replacement, and gas or electric hookups',
+  'garbage-disposal-repair': 'jammed disposal clearing, leak repair, motor troubleshooting, and garbage disposal replacement',
+  'leak-detection': 'slab leak detection, hidden water leak locating, and underground pipe leak diagnostics',
+  'pipe-repair': 'burst pipe repair, leaking pipe replacement, water line repair, and pressure regulator service',
+  'toilet-repair': 'clogged toilet repair, running toilet fixes, flapper and fill-valve replacement, and wax ring seals',
+  'plumbing-repair': 'fixture repairs, faucet and valve replacements, water line fixes, and general residential troubleshooting',
+  'plumbing-services': 'residential and commercial plumbing diagnostics, repairs, drain clearing, and fixture installations',
+};
+
 export default function ServicePage({ serviceSlug, areaSlug }: { serviceSlug: string; areaSlug: string }) {
   const service = serviceBySlug(serviceSlug);
   const area = areas.find((a) => a.slug === areaSlug);
@@ -50,6 +63,7 @@ export default function ServicePage({ serviceSlug, areaSlug }: { serviceSlug: st
         areaName={cityLine}
         crumbs={[
           { name: 'Services', path: '/services' },
+          { name: `Plumber in ${cityLine}`, path: `/plumber-${area.slug}` },
           { name: h1, path: `/${service.slug}-${area.slug}` },
         ]}
       />
@@ -62,6 +76,7 @@ export default function ServicePage({ serviceSlug, areaSlug }: { serviceSlug: st
         imageAlt={service.imageAlt}
         crumbs={[
           { name: 'Services', path: '/services' },
+          { name: `Plumber in ${cityLine}`, path: `/plumber-${area.slug}` },
           { name: `${service.name} in ${cityLine}`, path: `/${service.slug}-${area.slug}` },
         ]}
       />
@@ -76,8 +91,7 @@ export default function ServicePage({ serviceSlug, areaSlug }: { serviceSlug: st
                 {area.slug === 'glendale-az'
                   ? `As our home base, ${area.name} is where our crews work most — and where our reputation matters most.`
                   : `Our crews serve ${area.name} regularly from our ${SITE.baseCity} base, so you get a team that knows the area.`}{' '}
-                {area.context[2] ?? ''} Whether it's a scheduled installation or a problem that can't wait, we approach
-                every job the same way: diagnose honestly, quote clearly, and do the work right.
+                {area.context[2] ?? ''} In {cityLine}, we handle {serviceKeywords[service.slug] ?? service.name.toLowerCase()} — diagnosing honestly, quoting clearly, and doing the work right.
               </p>
 
               <h2 className="mt-12 font-display text-2xl font-extrabold text-navy-900">
